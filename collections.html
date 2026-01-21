@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parquet & Engineered wood — LAMETT</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+          },
+          colors: {
+            ink: '#1A1A1A',
+            paper: '#FAF9F6',
+            wood: '#C9A96B',
+            earth: '#8B7355',
+            cream: '#F5F1EB',
+          },
+          boxShadow: {
+            soft: '0 16px 60px rgba(0,0,0,0.10)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .grain {
+      background-image:
+        radial-gradient(circle at 10% 10%, rgba(26,26,26,0.02) 0 1px, transparent 1px),
+        radial-gradient(circle at 90% 40%, rgba(26,26,26,0.015) 0 1px, transparent 1px);
+      background-size: 28px 28px, 34px 34px;
+    }
+    
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .filter-btn.active {
+      background-color: #1A1A1A;
+      color: #FAF9F6;
+    }
+    
+    .product-card {
+      transition: all 0.3s ease;
+    }
+    
+    .product-card:hover {
+      transform: translateY(-4px);
+    }
+  </style>
+</head>
+
+<body class="bg-paper text-ink font-sans antialiased selection:bg-wood/60 selection:text-ink">
+  <!-- NAV -->
+  <header id="nav" class="fixed inset-x-0 top-0 z-50 transition-all duration-300 bg-white/90 backdrop-blur-xl border-b border-ink/10">
+    <div class="mx-auto max-w-7xl px-5">
+      <div class="flex h-16 items-center justify-between">
+        <a href="index.html" class="group inline-flex items-baseline gap-2">
+          <span class="font-serif text-xl tracking-tight">LAMETT</span>
+          <span class="h-[2px] w-8 bg-wood transition-all duration-300 group-hover:w-12"></span>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-8 text-sm">
+          <div class="relative group">
+            <a href="index.html#products" class="opacity-80 hover:opacity-100 transition flex items-center gap-1">
+              Products
+              <span class="text-xs">▼</span>
+            </a>
+            <div class="absolute top-full left-0 mt-2 w-64 bg-white/95 backdrop-blur-xl rounded-2xl border border-ink/10 shadow-soft opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+              <div class="p-2">
+                <a href="collections.html" class="block px-4 py-3 rounded-xl hover:bg-cream transition text-sm">
+                  Parquet & Engineered wood
+                </a>
+                <a href="wood-stone.html" class="block px-4 py-3 rounded-xl hover:bg-cream transition text-sm">
+                  Wood & Stone
+                </a>
+                <a href="parquetvinyl.html" class="block px-4 py-3 rounded-xl hover:bg-cream transition text-sm">
+                  Parquetvinyl
+                </a>
+                <a href="maintenance.html" class="block px-4 py-3 rounded-xl hover:bg-cream transition text-sm">
+                  Maintenance products
+                </a>
+              </div>
+            </div>
+          </div>
+          <a href="index.html#inspiration" class="opacity-80 hover:opacity-100 transition">Inspiration</a>
+          <a href="index.html#info" class="opacity-80 hover:opacity-100 transition">Information and advice</a>
+          <a href="index.html#story" class="opacity-80 hover:opacity-100 transition">About Lamett</a>
+          <a href="index.html#showroom" class="opacity-80 hover:opacity-100 transition">Showrooms</a>
+          <a href="order-samples.html" class="rounded-full border border-ink/15 bg-white/40 px-4 py-2 backdrop-blur-md hover:bg-white/60 transition">
+            Order Samples
+          </a>
+        </nav>
+
+        <button class="lg:hidden rounded-full border border-ink/15 bg-white/40 px-4 py-2 backdrop-blur-md">
+          Menu
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="grain pt-16">
+    <!-- HERO HEADER -->
+    <section class="relative bg-white border-b border-ink/10">
+      <div class="mx-auto max-w-7xl px-5 py-16 md:py-24">
+        <div class="max-w-3xl">
+          <h1 class="font-serif text-4xl md:text-5xl lg:text-6xl leading-tight tracking-tight mb-6">
+            Parquet & Engineered wood,<br>
+            <span class="text-wood">timeless and sustainable</span>
+          </h1>
+          <div class="flex flex-wrap items-center gap-4">
+            <a href="#collections"
+               class="inline-flex items-center justify-center rounded-full bg-ink text-paper px-6 py-3 text-sm font-medium
+                      hover:bg-ink/90 transition">
+              Discover our collections
+            </a>
+            <a href="#accessories"
+               class="inline-flex items-center justify-center rounded-full border border-ink/15 bg-white px-6 py-3 text-sm
+                      hover:bg-cream transition">
+              Accessories
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section id="info" class="py-16 md:py-24 bg-white">
+      <div class="mx-auto max-w-7xl px-5">
+        <div class="text-center mb-12 fade-in">
+          <h2 class="font-serif text-3xl md:text-4xl tracking-tight mb-4">What keeps you interested about parquet?</h2>
+          <a href="#" class="inline-flex items-center gap-2 text-sm text-ink/70 hover:text-ink transition">
+            <span>Have a look at all the questions</span>
+            <span>→</span>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="faq-item fade-in bg-cream/50 rounded-2xl p-6 border border-ink/5 hover:border-ink/10 transition cursor-pointer">
+            <h3 class="font-serif text-xl mb-3">In what ways can I install parquet?</h3>
+            <div class="flex items-center gap-2 text-sm text-ink/60 mt-4">
+              <span>Learn more</span>
+              <span>→</span>
+            </div>
+          </div>
+          <div class="faq-item fade-in bg-cream/50 rounded-2xl p-6 border border-ink/5 hover:border-ink/10 transition cursor-pointer">
+            <h3 class="font-serif text-xl mb-3">What types of parquet are there?</h3>
+            <div class="flex items-center gap-2 text-sm text-ink/60 mt-4">
+              <span>Learn more</span>
+              <span>→</span>
+            </div>
+          </div>
+          <div class="faq-item fade-in bg-cream/50 rounded-2xl p-6 border border-ink/5 hover:border-ink/10 transition cursor-pointer">
+            <h3 class="font-serif text-xl mb-3">Are underfloor heating and wood flooring a match?</h3>
+            <div class="flex items-center gap-2 text-sm text-ink/60 mt-4">
+              <span>Learn more</span>
+              <span>→</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DISCOVER OUR RANGE -->
+    <section id="collections" class="py-16 md:py-24">
+      <div class="mx-auto max-w-7xl px-5">
+        <div class="mb-12 fade-in">
+          <h2 class="font-serif text-3xl md:text-4xl tracking-tight mb-4">Discover our range</h2>
+          <p class="text-sm opacity-80 mb-6"><strong>Make your choice based on</strong></p>
+          
+          <!-- Filter Buttons -->
+          <div class="flex flex-wrap gap-3 mb-8">
+            <button class="filter-btn active px-4 py-2 rounded-full border border-ink/15 bg-white text-sm transition hover:bg-cream" data-filter="all">
+              All
+            </button>
+            <button class="filter-btn px-4 py-2 rounded-full border border-ink/15 bg-white text-sm transition hover:bg-cream" data-filter="color">
+              Color
+            </button>
+            <button class="filter-btn px-4 py-2 rounded-full border border-ink/15 bg-white text-sm transition hover:bg-cream" data-filter="shape">
+              Shape
+            </button>
+            <button class="filter-btn px-4 py-2 rounded-full border border-ink/15 bg-white text-sm transition hover:bg-cream" data-filter="style">
+              Style
+            </button>
+          </div>
+        </div>
+
+        <!-- Products Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+          <!-- Light -->
+          <article class="product-card fade-in group rounded-2xl overflow-hidden border border-ink/10 bg-white shadow-sm cursor-pointer">
+            <div class="relative h-64 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=80"
+                   class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Light parquet" />
+            </div>
+            <div class="p-5">
+              <h3 class="font-serif text-xl tracking-tight mb-2">Light</h3>
+              <p class="text-sm opacity-70">Natural light tones</p>
+            </div>
+          </article>
+
+          <!-- Natural -->
+          <article class="product-card fade-in group rounded-2xl overflow-hidden border border-ink/10 bg-white shadow-sm cursor-pointer">
+            <div class="relative h-64 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=800&q=80"
+                   class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Natural parquet" />
+            </div>
+            <div class="p-5">
+              <h3 class="font-serif text-xl tracking-tight mb-2">Natural</h3>
+              <p class="text-sm opacity-70">Classic natural finish</p>
+            </div>
+          </article>
+
+          <!-- Dark -->
+          <article class="product-card fade-in group rounded-2xl overflow-hidden border border-ink/10 bg-white shadow-sm cursor-pointer">
+            <div class="relative h-64 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=800&q=80"
+                   class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Dark parquet" />
+            </div>
+            <div class="p-5">
+              <h3 class="font-serif text-xl tracking-tight mb-2">Dark</h3>
+              <p class="text-sm opacity-70">Rich dark tones</p>
+            </div>
+          </article>
+
+          <!-- Planks -->
+          <article class="product-card fade-in group rounded-2xl overflow-hidden border border-ink/10 bg-white shadow-sm cursor-pointer">
+            <div class="relative h-64 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=800&q=80"
+                   class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Planks" />
+            </div>
+            <div class="p-5">
+              <h3 class="font-serif text-xl tracking-tight mb-2">Planks</h3>
+              <p class="text-sm opacity-70">Traditional plank design</p>
+            </div>
+          </article>
+
+          <!-- Herringbone -->
+          <article class="product-card fade-in group rounded-2xl overflow-hidden border border-ink/10 bg-white shadow-sm cursor-pointer">
+            <div class="relative h-64 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=80"
+                   class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Herringbone" />
+            </div>
+            <div class="p-5">
+              <h3 class="font-serif text-xl tracking-tight mb-2">Herringbone</h3>
+              <p class="text-sm opacity-70">Classic herringbone pattern</p>
+            </div>
+          </article>
+
+          <!-- Chevron -->
+          <article class="product-card fade-in group rounded-2xl overflow-hidden border border-ink/10 bg-white shadow-sm cursor-pointer">
+            <div class="relative h-64 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=800&q=80"
+                   class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Chevron" />
+            </div>
+            <div class="p-5">
+              <h3 class="font-serif text-xl tracking-tight mb-2">Chevron</h3>
+              <p class="text-sm opacity-70">Modern chevron pattern</p>
+            </div>
+          </article>
+
+          <!-- Very rustic -->
+          <article class="product-card fade-in group rounded-2xl overflow-hidden border border-ink/10 bg-white shadow-sm cursor-pointer">
+            <div class="relative h-64 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=800&q=80"
+                   class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Very rustic" />
+            </div>
+            <div class="p-5">
+              <h3 class="font-serif text-xl tracking-tight mb-2">Very rustic</h3>
+              <p class="text-sm opacity-70">Distinctive rustic character</p>
+            </div>
+          </article>
+
+          <!-- Rustic -->
+          <article class="product-card fade-in group rounded-2xl overflow-hidden border border-ink/10 bg-white shadow-sm cursor-pointer">
+            <div class="relative h-64 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=800&q=80"
+                   class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Rustic" />
+            </div>
+            <div class="p-5">
+              <h3 class="font-serif text-xl tracking-tight mb-2">Rustic</h3>
+              <p class="text-sm opacity-70">Natural rustic appeal</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- RELATED ACCESSORIES -->
+    <section id="accessories" class="py-16 md:py-24 bg-white">
+      <div class="mx-auto max-w-7xl px-5">
+        <h2 class="font-serif text-3xl md:text-4xl tracking-tight mb-12 fade-in">Related accessories</h2>
+        
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+          <article class="fade-in group rounded-2xl overflow-hidden border border-ink/10 bg-white shadow-sm hover:shadow-md transition cursor-pointer">
+            <div class="relative h-64">
+              <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=600&q=80"
+                   class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Parquet glue" />
+            </div>
+            <div class="p-6">
+              <h3 class="font-serif text-xl tracking-tight mb-2">Parquet glue</h3>
+              <p class="text-sm opacity-80 leading-relaxed">With the right glue, you ensure that the installation process gets off to a good start.</p>
+            </div>
+          </article>
+
+          <article class="fade-in group rounded-2xl overflow-hidden border border-ink/10 bg-white shadow-sm hover:shadow-md transition cursor-pointer">
+            <div class="relative h-64">
+              <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=600&q=80"
+                   class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Skirting boards" />
+            </div>
+            <div class="p-6">
+              <h3 class="font-serif text-xl tracking-tight mb-2">Skirting boards</h3>
+              <p class="text-sm opacity-80 leading-relaxed">Skirting boards create a beautifully finished look. You can contact us for matching skirting boards for every collection as well as for painted skirting boards.</p>
+            </div>
+          </article>
+
+          <article class="fade-in group rounded-2xl overflow-hidden border border-ink/10 bg-white shadow-sm hover:shadow-md transition cursor-pointer">
+            <div class="relative h-64">
+              <img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=600&q=80"
+                   class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Profiles" />
+            </div>
+            <div class="p-6">
+              <h3 class="font-serif text-xl tracking-tight mb-2">Profiles</h3>
+              <p class="text-sm opacity-80 leading-relaxed">The right profile completes the picture. By the way, you can also choose a profile that perfectly matches with your floor. How convenient is that?!</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- MAINTENANCE SECTION -->
+    <section class="py-16 md:py-24">
+      <div class="mx-auto max-w-7xl px-5">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div class="fade-in">
+            <h2 class="font-serif text-3xl md:text-4xl tracking-tight mb-6">Maintenance is gold</h2>
+            <p class="text-base leading-relaxed opacity-85 mb-6">
+              No matter how beautiful and high-quality your parquet, it always needs the right care. Contrary to what you might think, maintaining your wood floor is not difficult at all. With a few simple rules, you can preserve its natural beauty.
+            </p>
+            <a href="#" class="inline-flex items-center gap-2 text-sm font-medium text-ink hover:text-wood transition">
+              <span>Maintenance tips and products</span>
+              <span>→</span>
+            </a>
+          </div>
+          <div class="fade-in rounded-2xl overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1200&q=80"
+                 class="w-full h-96 object-cover" alt="Maintenance" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OAK SECTION -->
+    <section class="py-16 md:py-24 bg-white">
+      <div class="mx-auto max-w-7xl px-5">
+        <div class="max-w-4xl mx-auto text-center fade-in">
+          <h2 class="font-serif text-3xl md:text-4xl lg:text-5xl tracking-tight mb-6">
+            Do you share our penchant for oak?
+          </h2>
+          <p class="text-base md:text-lg leading-relaxed opacity-85 mb-8">
+            No wonder that we use oak for all our collections at Lamett – this beautiful type of wood is irresistible. Oak is naturally full of variation, from the wood pattern to the grain structure. That structure is influenced by the climate, the seasons, the place where the oak is growing and, of course, time. Some oak trees keep growing for up to two hundred years.
+          </p>
+          <div class="rounded-2xl overflow-hidden mb-6">
+            <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1200&q=80"
+                 class="w-full h-96 object-cover" alt="Oak flooring" />
+          </div>
+          <p class="text-sm opacity-70 italic">Albi Smoked Invisible</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- TYPES OF WOODEN FLOORS -->
+    <section class="py-16 md:py-24">
+      <div class="mx-auto max-w-7xl px-5">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div class="fade-in rounded-2xl overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=800&q=80"
+                 class="w-full h-96 object-cover" alt="Types of wooden floors" />
+          </div>
+          <div class="fade-in">
+            <h2 class="font-serif text-3xl md:text-4xl tracking-tight mb-6">Types of wooden floors</h2>
+            <p class="text-base leading-relaxed opacity-85 mb-6">
+              Parquet is subdivided based on the composition of the planks. Our wooden floors are available in the following structures: <strong>multilayer and solid parquet</strong>
+            </p>
+            <a href="#" class="inline-flex items-center gap-2 text-sm font-medium text-ink hover:text-wood transition">
+              <span>Discover the advantages and disadvantages</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SUSTAINABLE SECTION -->
+    <section class="py-16 md:py-24 bg-white">
+      <div class="mx-auto max-w-7xl px-5">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+          <div class="fade-in">
+            <h2 class="font-serif text-3xl md:text-4xl tracking-tight mb-6">Natural, sustainable wood flooring</h2>
+            <p class="text-base leading-relaxed opacity-85 mb-4">
+              Lamett parquet is a natural product that originates from renewable, sustainable sources. You can sand it multiple times, which means that it lasts a lifetime. What's more, over the years your floor will become even more beautiful.
+            </p>
+            <p class="text-base leading-relaxed opacity-85">
+              If it gets damaged, the floor can often be repaired without losing its original beauty. Bonus: parquet is one hundred percent recyclable.
+            </p>
+          </div>
+          <div class="fade-in rounded-2xl overflow-hidden">
+            <img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=800&q=80"
+                 class="w-full h-96 object-cover" alt="Sustainable flooring" />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="py-16 md:py-24">
+      <div class="mx-auto max-w-7xl px-5">
+        <div class="bg-cream/50 rounded-3xl p-8 md:p-12 text-center fade-in">
+          <h2 class="font-serif text-3xl md:text-4xl tracking-tight mb-4">Do you have a question?</h2>
+          <p class="text-base opacity-80 mb-8">Our experts are happy to help</p>
+          <div class="flex flex-wrap justify-center gap-4">
+            <a href="tel:+3256774515" class="inline-flex items-center justify-center rounded-full bg-ink text-paper px-6 py-3 text-sm font-medium hover:bg-ink/90 transition">
+              Call us
+            </a>
+            <a href="mailto:info@lamett.eu" class="inline-flex items-center justify-center rounded-full border border-ink/15 bg-white px-6 py-3 text-sm hover:bg-cream transition">
+              Send us an e-mail
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACTION LINKS -->
+    <section class="py-16 md:py-24 bg-white border-t border-ink/10">
+      <div class="mx-auto max-w-7xl px-5">
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-6">
+          <a href="#" class="fade-in group flex flex-col items-center p-6 rounded-2xl border border-ink/10 hover:border-wood hover:shadow-md transition text-center">
+            <div class="w-12 h-12 rounded-full bg-wood/10 flex items-center justify-center mb-4 group-hover:bg-wood/20 transition">
+              <span class="text-2xl">🏠</span>
+            </div>
+            <span class="text-sm font-medium">Find your dream floor</span>
+          </a>
+          <a href="index.html#showroom" class="fade-in group flex flex-col items-center p-6 rounded-2xl border border-ink/10 hover:border-wood hover:shadow-md transition text-center">
+            <div class="w-12 h-12 rounded-full bg-wood/10 flex items-center justify-center mb-4 group-hover:bg-wood/20 transition">
+              <span class="text-2xl">📍</span>
+            </div>
+            <span class="text-sm font-medium">Find a showroom near you</span>
+          </a>
+          <a href="index.html#inspiration" class="fade-in group flex flex-col items-center p-6 rounded-2xl border border-ink/10 hover:border-wood hover:shadow-md transition text-center">
+            <div class="w-12 h-12 rounded-full bg-wood/10 flex items-center justify-center mb-4 group-hover:bg-wood/20 transition">
+              <span class="text-2xl">✨</span>
+            </div>
+            <span class="text-sm font-medium">Let us inspire you</span>
+          </a>
+          <a href="#" class="fade-in group flex flex-col items-center p-6 rounded-2xl border border-ink/10 hover:border-wood hover:shadow-md transition text-center">
+            <div class="w-12 h-12 rounded-full bg-wood/10 flex items-center justify-center mb-4 group-hover:bg-wood/20 transition">
+              <span class="text-2xl">📄</span>
+            </div>
+            <span class="text-sm font-medium">Download brochure</span>
+          </a>
+          <a href="#" class="fade-in group flex flex-col items-center p-6 rounded-2xl border border-ink/10 hover:border-wood hover:shadow-md transition text-center">
+            <div class="w-12 h-12 rounded-full bg-wood/10 flex items-center justify-center mb-4 group-hover:bg-wood/20 transition">
+              <span class="text-2xl">👁️</span>
+            </div>
+            <span class="text-sm font-medium">Room viewer</span>
+          </a>
+          <a href="order-samples.html" class="fade-in group flex flex-col items-center p-6 rounded-2xl border border-ink/10 hover:border-wood hover:shadow-md transition text-center">
+            <div class="w-12 h-12 rounded-full bg-wood/10 flex items-center justify-center mb-4 group-hover:bg-wood/20 transition">
+              <span class="text-2xl">📦</span>
+            </div>
+            <span class="text-sm font-medium">Order samples</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-16 border-t border-ink/10 bg-white">
+      <div class="mx-auto max-w-7xl px-5">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+          <div>
+            <div class="font-serif text-xl mb-4">LAMETT</div>
+            <p class="text-sm opacity-75 leading-relaxed">
+              Lamett Europe NV<br>
+              Ter Donkt 2<br>
+              8540 Deerlijk<br>
+              Belgium
+            </p>
+          </div>
+          <div>
+            <p class="text-xs uppercase tracking-[0.22em] opacity-70 mb-4">Our story and philosophy</p>
+            <ul class="space-y-2 text-sm opacity-80">
+              <li><a href="#" class="hover:opacity-100 transition">Our story and philosophy</a></li>
+              <li><a href="#" class="hover:opacity-100 transition">Working at Lamett</a></li>
+              <li><a href="#" class="hover:opacity-100 transition">Done well and with pleasure</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="text-xs uppercase tracking-[0.22em] opacity-70 mb-4">Handy links</p>
+            <ul class="space-y-2 text-sm opacity-80">
+              <li><a href="#" class="hover:opacity-100 transition">FAQ</a></li>
+              <li><a href="#" class="hover:opacity-100 transition">Downloads</a></li>
+              <li><a href="#" class="hover:opacity-100 transition">General terms of sale</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="text-xs uppercase tracking-[0.22em] opacity-70 mb-4">Contact us</p>
+            <ul class="space-y-2 text-sm opacity-80">
+              <li><a href="mailto:info@lamett.eu" class="hover:opacity-100 transition">info@lamett.eu</a></li>
+              <li><a href="tel:+3256774515" class="hover:opacity-100 transition">+32 56 77 45 15</a></li>
+            </ul>
+            <p class="text-xs uppercase tracking-[0.22em] opacity-70 mb-4 mt-6">Visit us</p>
+            <ul class="space-y-2 text-sm opacity-80">
+              <li><a href="index.html#showroom" class="hover:opacity-100 transition">Our points of sale</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="pt-8 border-t border-ink/10 flex flex-col md:flex-row justify-between items-center gap-4">
+          <div class="text-xs opacity-60">© 2026 Lamett</div>
+          <div class="flex gap-6 text-xs opacity-60">
+            <a href="#" class="hover:opacity-100 transition">Privacy policy</a>
+            <a href="#" class="hover:opacity-100 transition">Cookie policy</a>
+            <a href="#" class="hover:opacity-100 transition">Accessibility Statement</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Navigation scroll effect
+    const nav = document.getElementById('nav');
+
+    function updateNav() {
+      const scrolled = window.scrollY > 12;
+      if (scrolled) {
+        nav.classList.add('bg-white/90', 'backdrop-blur-xl', 'border-b', 'border-ink/10');
+      } else {
+        nav.classList.remove('bg-white/90', 'backdrop-blur-xl', 'border-b', 'border-ink/10');
+      }
+    }
+
+    // Filter buttons
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        // Filter logic can be added here
+      });
+    });
+
+    // Fade in on scroll
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.fade-in').forEach(el => {
+      observer.observe(el);
+    });
+
+    // Scroll event
+    window.addEventListener('scroll', updateNav, { passive: true });
+    window.addEventListener('resize', updateNav, { passive: true });
+
+    // Initialize
+    updateNav();
+  </script>
+</body>
+</html>

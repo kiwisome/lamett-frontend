@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Showrooms — LAMETT</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+          },
+          colors: {
+            ink: '#1A1A1A',
+            paper: '#FAF9F6',
+            wood: '#C9A96B',
+            earth: '#8B7355',
+            cream: '#F5F1EB',
+          },
+          boxShadow: {
+            soft: '0 16px 60px rgba(0,0,0,0.10)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .grain {
+      background-image:
+        radial-gradient(circle at 10% 10%, rgba(26,26,26,0.02) 0 1px, transparent 1px),
+        radial-gradient(circle at 90% 40%, rgba(26,26,26,0.015) 0 1px, transparent 1px);
+      background-size: 28px 28px, 34px 34px;
+    }
+    
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .showroom-card {
+      transition: all 0.3s ease;
+    }
+    
+    .showroom-card:hover {
+      transform: translateY(-4px);
+    }
+  </style>
+</head>
+
+<body class="bg-paper text-ink font-sans antialiased selection:bg-wood/60 selection:text-ink">
+  <!-- NAV -->
+  <header id="nav" class="fixed inset-x-0 top-0 z-50 transition-all duration-300 bg-white/90 backdrop-blur-xl border-b border-ink/10">
+    <div class="mx-auto max-w-7xl px-5">
+      <div class="flex h-16 items-center justify-between">
+        <a href="index.html" class="group inline-flex items-baseline gap-2">
+          <span class="font-serif text-xl tracking-tight">LAMETT</span>
+          <span class="h-[2px] w-8 bg-wood transition-all duration-300 group-hover:w-12"></span>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-8 text-sm">
+          <div class="relative group">
+            <a href="index.html#products" class="opacity-80 hover:opacity-100 transition flex items-center gap-1">
+              Products
+              <span class="text-xs">▼</span>
+            </a>
+            <div class="absolute top-full left-0 mt-2 w-64 bg-white/95 backdrop-blur-xl rounded-2xl border border-ink/10 shadow-soft opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+              <div class="p-2">
+                <a href="collections.html" class="block px-4 py-3 rounded-xl hover:bg-cream transition text-sm">
+                  Parquet & Engineered wood
+                </a>
+                <a href="wood-stone.html" class="block px-4 py-3 rounded-xl hover:bg-cream transition text-sm">
+                  Wood & Stone
+                </a>
+                <a href="parquetvinyl.html" class="block px-4 py-3 rounded-xl hover:bg-cream transition text-sm">
+                  Parquetvinyl
+                </a>
+                <a href="maintenance.html" class="block px-4 py-3 rounded-xl hover:bg-cream transition text-sm">
+                  Maintenance products
+                </a>
+              </div>
+            </div>
+          </div>
+          <a href="inspiration.html" class="opacity-80 hover:opacity-100 transition">Inspiration</a>
+          <a href="information.html" class="opacity-80 hover:opacity-100 transition">Information and advice</a>
+          <a href="about.html" class="opacity-80 hover:opacity-100 transition">About Lamett</a>
+          <a href="showrooms.html" class="opacity-80 hover:opacity-100 transition">Showrooms</a>
+          <a href="order-samples.html" class="rounded-full border border-ink/15 bg-white/40 px-4 py-2 backdrop-blur-md hover:bg-white/60 transition">
+            Order Samples
+          </a>
+        </nav>
+
+        <button class="lg:hidden rounded-full border border-ink/15 bg-white/40 px-4 py-2 backdrop-blur-md">
+          Menu
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="grain pt-16">
+    <!-- HERO HEADER -->
+    <section class="relative bg-white border-b border-ink/10">
+      <div class="mx-auto max-w-7xl px-5 py-16 md:py-24">
+        <div class="max-w-3xl">
+          <h1 class="font-serif text-4xl md:text-5xl lg:text-6xl leading-tight tracking-tight mb-6">
+            Find a showroom near you
+          </h1>
+          <p class="text-lg opacity-80 mb-6">
+            Experience our floors in person. Visit one of our showrooms to see and feel the quality of our floors. Our experts are ready to help you find the perfect match for your space.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SHOWROOMS GRID -->
+    <section class="py-16 md:py-24">
+      <div class="mx-auto max-w-7xl px-5">
+        <div class="mb-12 fade-in">
+          <h2 class="font-serif text-3xl md:text-4xl tracking-tight mb-4">Our showrooms</h2>
+          <p class="text-sm opacity-80">Visit us to see our floors in person</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <article class="showroom-card fade-in rounded-2xl overflow-hidden border border-ink/10 bg-white shadow-sm">
+            <div class="relative h-64">
+              <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=800&q=80"
+                   class="h-full w-full object-cover" alt="Showroom Brussels" />
+            </div>
+            <div class="p-6">
+              <h3 class="font-serif text-xl mb-2">Brussels Showroom</h3>
+              <p class="text-sm opacity-70 mb-4">
+                Rue de la Loi 123<br>
+                1000 Brussels, Belgium
+              </p>
+              <div class="space-y-2 text-sm opacity-80">
+                <p><strong>Opening hours:</strong></p>
+                <p>Mon-Fri: 9:00 - 18:00</p>
+                <p>Sat: 10:00 - 17:00</p>
+                <p>Sun: Closed</p>
+              </div>
+              <div class="mt-4 flex gap-3">
+                <a href="tel:+3221234567" class="text-sm text-ink/70 hover:text-ink transition">+32 2 123 45 67</a>
+                <a href="mailto:brussels@lamett.eu" class="text-sm text-ink/70 hover:text-ink transition">Email</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="showroom-card fade-in rounded-2xl overflow-hidden border border-ink/10 bg-white shadow-sm">
+            <div class="relative h-64">
+              <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=80"
+                   class="h-full w-full object-cover" alt="Showroom Antwerp" />
+            </div>
+            <div class="p-6">
+              <h3 class="font-serif text-xl mb-2">Antwerp Showroom</h3>
+              <p class="text-sm opacity-70 mb-4">
+                Meir 45<br>
+                2000 Antwerp, Belgium
+              </p>
+              <div class="space-y-2 text-sm opacity-80">
+                <p><strong>Opening hours:</strong></p>
+                <p>Mon-Fri: 9:00 - 18:00</p>
+                <p>Sat: 10:00 - 17:00</p>
+                <p>Sun: Closed</p>
+              </div>
+              <div class="mt-4 flex gap-3">
+                <a href="tel:+3231234567" class="text-sm text-ink/70 hover:text-ink transition">+32 3 123 45 67</a>
+                <a href="mailto:antwerp@lamett.eu" class="text-sm text-ink/70 hover:text-ink transition">Email</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="showroom-card fade-in rounded-2xl overflow-hidden border border-ink/10 bg-white shadow-sm">
+            <div class="relative h-64">
+              <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=800&q=80"
+                   class="h-full w-full object-cover" alt="Showroom Ghent" />
+            </div>
+            <div class="p-6">
+              <h3 class="font-serif text-xl mb-2">Ghent Showroom</h3>
+              <p class="text-sm opacity-70 mb-4">
+                Veldstraat 78<br>
+                9000 Ghent, Belgium
+              </p>
+              <div class="space-y-2 text-sm opacity-80">
+                <p><strong>Opening hours:</strong></p>
+                <p>Mon-Fri: 9:00 - 18:00</p>
+                <p>Sat: 10:00 - 17:00</p>
+                <p>Sun: Closed</p>
+              </div>
+              <div class="mt-4 flex gap-3">
+                <a href="tel:+3291234567" class="text-sm text-ink/70 hover:text-ink transition">+32 9 123 45 67</a>
+                <a href="mailto:ghent@lamett.eu" class="text-sm text-ink/70 hover:text-ink transition">Email</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="showroom-card fade-in rounded-2xl overflow-hidden border border-ink/10 bg-white shadow-sm">
+            <div class="relative h-64">
+              <img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=800&q=80"
+                   class="h-full w-full object-cover" alt="Showroom Amsterdam" />
+            </div>
+            <div class="p-6">
+              <h3 class="font-serif text-xl mb-2">Amsterdam Showroom</h3>
+              <p class="text-sm opacity-70 mb-4">
+                Kalverstraat 123<br>
+                1012 PA Amsterdam, Netherlands
+              </p>
+              <div class="space-y-2 text-sm opacity-80">
+                <p><strong>Opening hours:</strong></p>
+                <p>Mon-Fri: 9:00 - 18:00</p>
+                <p>Sat: 10:00 - 17:00</p>
+                <p>Sun: Closed</p>
+              </div>
+              <div class="mt-4 flex gap-3">
+                <a href="tel:+31201234567" class="text-sm text-ink/70 hover:text-ink transition">+31 20 123 45 67</a>
+                <a href="mailto:amsterdam@lamett.eu" class="text-sm text-ink/70 hover:text-ink transition">Email</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="showroom-card fade-in rounded-2xl overflow-hidden border border-ink/10 bg-white shadow-sm">
+            <div class="relative h-64">
+              <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=800&q=80"
+                   class="h-full w-full object-cover" alt="Showroom Paris" />
+            </div>
+            <div class="p-6">
+              <h3 class="font-serif text-xl mb-2">Paris Showroom</h3>
+              <p class="text-sm opacity-70 mb-4">
+                Rue de Rivoli 89<br>
+                75001 Paris, France
+              </p>
+              <div class="space-y-2 text-sm opacity-80">
+                <p><strong>Opening hours:</strong></p>
+                <p>Mon-Fri: 9:00 - 18:00</p>
+                <p>Sat: 10:00 - 17:00</p>
+                <p>Sun: Closed</p>
+              </div>
+              <div class="mt-4 flex gap-3">
+                <a href="tel:+33112345678" class="text-sm text-ink/70 hover:text-ink transition">+33 1 12 34 56 78</a>
+                <a href="mailto:paris@lamett.eu" class="text-sm text-ink/70 hover:text-ink transition">Email</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="showroom-card fade-in rounded-2xl overflow-hidden border border-ink/10 bg-white shadow-sm">
+            <div class="relative h-64">
+              <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=80"
+                   class="h-full w-full object-cover" alt="Showroom London" />
+            </div>
+            <div class="p-6">
+              <h3 class="font-serif text-xl mb-2">London Showroom</h3>
+              <p class="text-sm opacity-70 mb-4">
+                King's Road 234<br>
+                SW3 5RD London, UK
+              </p>
+              <div class="space-y-2 text-sm opacity-80">
+                <p><strong>Opening hours:</strong></p>
+                <p>Mon-Fri: 9:00 - 18:00</p>
+                <p>Sat: 10:00 - 17:00</p>
+                <p>Sun: Closed</p>
+              </div>
+              <div class="mt-4 flex gap-3">
+                <a href="tel:+44201234567" class="text-sm text-ink/70 hover:text-ink transition">+44 20 1234 5678</a>
+                <a href="mailto:london@lamett.eu" class="text-sm text-ink/70 hover:text-ink transition">Email</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOOK CONSULTATION -->
+    <section class="py-16 md:py-24 bg-white">
+      <div class="mx-auto max-w-7xl px-5">
+        <div class="bg-cream/50 rounded-3xl p-8 md:p-12 text-center fade-in">
+          <h2 class="font-serif text-3xl md:text-4xl tracking-tight mb-4">Book a consultation</h2>
+          <p class="text-base opacity-80 mb-8">Schedule a visit to one of our showrooms or request a home consultation</p>
+          <div class="flex flex-wrap justify-center gap-4">
+            <a href="#" class="inline-flex items-center justify-center rounded-full bg-ink text-paper px-6 py-3 text-sm font-medium hover:bg-ink/90 transition">
+              Book now
+            </a>
+            <a href="tel:+3256774515" class="inline-flex items-center justify-center rounded-full border border-ink/15 bg-white px-6 py-3 text-sm hover:bg-cream transition">
+              Call us
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-16 border-t border-ink/10 bg-white">
+      <div class="mx-auto max-w-7xl px-5">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+          <div>
+            <div class="font-serif text-xl mb-4">LAMETT</div>
+            <p class="text-sm opacity-75 leading-relaxed">
+              Lamett Europe NV<br>
+              Ter Donkt 2<br>
+              8540 Deerlijk<br>
+              Belgium
+            </p>
+          </div>
+          <div>
+            <p class="text-xs uppercase tracking-[0.22em] opacity-70 mb-4">Our story and philosophy</p>
+            <ul class="space-y-2 text-sm opacity-80">
+              <li><a href="about.html" class="hover:opacity-100 transition">Our story and philosophy</a></li>
+              <li><a href="#" class="hover:opacity-100 transition">Working at Lamett</a></li>
+              <li><a href="#" class="hover:opacity-100 transition">Done well and with pleasure</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="text-xs uppercase tracking-[0.22em] opacity-70 mb-4">Handy links</p>
+            <ul class="space-y-2 text-sm opacity-80">
+              <li><a href="information.html" class="hover:opacity-100 transition">FAQ</a></li>
+              <li><a href="#" class="hover:opacity-100 transition">Downloads</a></li>
+              <li><a href="#" class="hover:opacity-100 transition">General terms of sale</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="text-xs uppercase tracking-[0.22em] opacity-70 mb-4">Contact us</p>
+            <ul class="space-y-2 text-sm opacity-80">
+              <li><a href="mailto:info@lamett.eu" class="hover:opacity-100 transition">info@lamett.eu</a></li>
+              <li><a href="tel:+3256774515" class="hover:opacity-100 transition">+32 56 77 45 15</a></li>
+            </ul>
+            <p class="text-xs uppercase tracking-[0.22em] opacity-70 mb-4 mt-6">Visit us</p>
+            <ul class="space-y-2 text-sm opacity-80">
+              <li><a href="showrooms.html" class="hover:opacity-100 transition">Our points of sale</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="pt-8 border-t border-ink/10 flex flex-col md:flex-row justify-between items-center gap-4">
+          <div class="text-xs opacity-60">© 2026 Lamett</div>
+          <div class="flex gap-6 text-xs opacity-60">
+            <a href="#" class="hover:opacity-100 transition">Privacy policy</a>
+            <a href="#" class="hover:opacity-100 transition">Cookie policy</a>
+            <a href="#" class="hover:opacity-100 transition">Accessibility Statement</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const nav = document.getElementById('nav');
+
+    function updateNav() {
+      const scrolled = window.scrollY > 12;
+      if (scrolled) {
+        nav.classList.add('bg-white/90', 'backdrop-blur-xl', 'border-b', 'border-ink/10');
+      } else {
+        nav.classList.remove('bg-white/90', 'backdrop-blur-xl', 'border-b', 'border-ink/10');
+      }
+    }
+
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.fade-in').forEach(el => {
+      observer.observe(el);
+    });
+
+    window.addEventListener('scroll', updateNav, { passive: true });
+    window.addEventListener('resize', updateNav, { passive: true });
+
+    updateNav();
+  </script>
+</body>
+</html>

@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Information and Advice — LAMETT</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+          },
+          colors: {
+            ink: '#1A1A1A',
+            paper: '#FAF9F6',
+            wood: '#C9A96B',
+            earth: '#8B7355',
+            cream: '#F5F1EB',
+          },
+          boxShadow: {
+            soft: '0 16px 60px rgba(0,0,0,0.10)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .grain {
+      background-image:
+        radial-gradient(circle at 10% 10%, rgba(26,26,26,0.02) 0 1px, transparent 1px),
+        radial-gradient(circle at 90% 40%, rgba(26,26,26,0.015) 0 1px, transparent 1px);
+      background-size: 28px 28px, 34px 34px;
+    }
+    
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .faq-item {
+      transition: all 0.3s ease;
+    }
+    
+    .faq-item:hover {
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+
+<body class="bg-paper text-ink font-sans antialiased selection:bg-wood/60 selection:text-ink">
+  <!-- NAV -->
+  <header id="nav" class="fixed inset-x-0 top-0 z-50 transition-all duration-300 bg-white/90 backdrop-blur-xl border-b border-ink/10">
+    <div class="mx-auto max-w-7xl px-5">
+      <div class="flex h-16 items-center justify-between">
+        <a href="index.html" class="group inline-flex items-baseline gap-2">
+          <span class="font-serif text-xl tracking-tight">LAMETT</span>
+          <span class="h-[2px] w-8 bg-wood transition-all duration-300 group-hover:w-12"></span>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-8 text-sm">
+          <div class="relative group">
+            <a href="index.html#products" class="opacity-80 hover:opacity-100 transition flex items-center gap-1">
+              Products
+              <span class="text-xs">▼</span>
+            </a>
+            <div class="absolute top-full left-0 mt-2 w-64 bg-white/95 backdrop-blur-xl rounded-2xl border border-ink/10 shadow-soft opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+              <div class="p-2">
+                <a href="collections.html" class="block px-4 py-3 rounded-xl hover:bg-cream transition text-sm">
+                  Parquet & Engineered wood
+                </a>
+                <a href="wood-stone.html" class="block px-4 py-3 rounded-xl hover:bg-cream transition text-sm">
+                  Wood & Stone
+                </a>
+                <a href="parquetvinyl.html" class="block px-4 py-3 rounded-xl hover:bg-cream transition text-sm">
+                  Parquetvinyl
+                </a>
+                <a href="maintenance.html" class="block px-4 py-3 rounded-xl hover:bg-cream transition text-sm">
+                  Maintenance products
+                </a>
+              </div>
+            </div>
+          </div>
+          <a href="inspiration.html" class="opacity-80 hover:opacity-100 transition">Inspiration</a>
+          <a href="information.html" class="opacity-80 hover:opacity-100 transition">Information and advice</a>
+          <a href="about.html" class="opacity-80 hover:opacity-100 transition">About Lamett</a>
+          <a href="showrooms.html" class="opacity-80 hover:opacity-100 transition">Showrooms</a>
+          <a href="order-samples.html" class="rounded-full border border-ink/15 bg-white/40 px-4 py-2 backdrop-blur-md hover:bg-white/60 transition">
+            Order Samples
+          </a>
+        </nav>
+
+        <button class="lg:hidden rounded-full border border-ink/15 bg-white/40 px-4 py-2 backdrop-blur-md">
+          Menu
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="grain pt-16">
+    <!-- HERO HEADER -->
+    <section class="relative bg-white border-b border-ink/10">
+      <div class="mx-auto max-w-7xl px-5 py-16 md:py-24">
+        <div class="max-w-3xl">
+          <h1 class="font-serif text-4xl md:text-5xl lg:text-6xl leading-tight tracking-tight mb-6">
+            Information and advice
+          </h1>
+          <p class="text-lg opacity-80 mb-6">
+            Everything you need to know about choosing, installing, and maintaining your perfect floor. Our experts are here to help.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="py-16 md:py-24">
+      <div class="mx-auto max-w-7xl px-5">
+        <div class="text-center mb-12 fade-in">
+          <h2 class="font-serif text-3xl md:text-4xl tracking-tight mb-4">What keeps you interested about parquet?</h2>
+          <p class="text-sm opacity-80">Have a look at all the questions</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="faq-item fade-in bg-cream/50 rounded-2xl p-6 border border-ink/5 hover:border-ink/10 transition cursor-pointer">
+            <h3 class="font-serif text-xl mb-3">In what ways can I install parquet?</h3>
+            <p class="text-sm opacity-80 leading-relaxed mb-4">
+              Parquet can be installed in several ways: floating, glued, or nailed. The method depends on your subfloor and the type of parquet you choose.
+            </p>
+            <div class="flex items-center gap-2 text-sm text-ink/60 mt-4">
+              <span>Learn more</span>
+              <span>→</span>
+            </div>
+          </div>
+
+          <div class="faq-item fade-in bg-cream/50 rounded-2xl p-6 border border-ink/5 hover:border-ink/10 transition cursor-pointer">
+            <h3 class="font-serif text-xl mb-3">What types of parquet are there?</h3>
+            <p class="text-sm opacity-80 leading-relaxed mb-4">
+              We offer solid parquet and engineered parquet. Solid parquet is made from a single piece of wood, while engineered parquet has multiple layers.
+            </p>
+            <div class="flex items-center gap-2 text-sm text-ink/60 mt-4">
+              <span>Learn more</span>
+              <span>→</span>
+            </div>
+          </div>
+
+          <div class="faq-item fade-in bg-cream/50 rounded-2xl p-6 border border-ink/5 hover:border-ink/10 transition cursor-pointer">
+            <h3 class="font-serif text-xl mb-3">Are underfloor heating and wood flooring a match?</h3>
+            <p class="text-sm opacity-80 leading-relaxed mb-4">
+              Yes! Many of our engineered parquet options are compatible with underfloor heating. The key is choosing the right product and installation method.
+            </p>
+            <div class="flex items-center gap-2 text-sm text-ink/60 mt-4">
+              <span>Learn more</span>
+              <span>→</span>
+            </div>
+          </div>
+
+          <div class="faq-item fade-in bg-cream/50 rounded-2xl p-6 border border-ink/5 hover:border-ink/10 transition cursor-pointer">
+            <h3 class="font-serif text-xl mb-3">Does humidity play a part?</h3>
+            <p class="text-sm opacity-80 leading-relaxed mb-4">
+              Humidity is crucial for wood floors. Maintain indoor humidity between 40-60% to prevent expansion, contraction, or warping of your parquet.
+            </p>
+            <div class="flex items-center gap-2 text-sm text-ink/60 mt-4">
+              <span>Learn more</span>
+              <span>→</span>
+            </div>
+          </div>
+
+          <div class="faq-item fade-in bg-cream/50 rounded-2xl p-6 border border-ink/5 hover:border-ink/10 transition cursor-pointer">
+            <h3 class="font-serif text-xl mb-3">Wooden floor and pets?</h3>
+            <p class="text-sm opacity-80 leading-relaxed mb-4">
+              Absolutely! With proper selection and maintenance, wood floors can coexist beautifully with pets. Choose harder wood species and proper finishes.
+            </p>
+            <div class="flex items-center gap-2 text-sm text-ink/60 mt-4">
+              <span>Learn more</span>
+              <span>→</span>
+            </div>
+          </div>
+
+          <div class="faq-item fade-in bg-cream/50 rounded-2xl p-6 border border-ink/5 hover:border-ink/10 transition cursor-pointer">
+            <h3 class="font-serif text-xl mb-3">How do I maintain my parquet?</h3>
+            <p class="text-sm opacity-80 leading-relaxed mb-4">
+              Regular cleaning with appropriate products, protecting from moisture, and periodic treatment with oils or waxes will keep your floor beautiful for years.
+            </p>
+            <div class="flex items-center gap-2 text-sm text-ink/60 mt-4">
+              <span>Learn more</span>
+              <span>→</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INSTALLATION GUIDE -->
+    <section class="py-16 md:py-24 bg-white">
+      <div class="mx-auto max-w-7xl px-5">
+        <div class="mb-12 fade-in">
+          <h2 class="font-serif text-3xl md:text-4xl tracking-tight mb-4">Installation Guides</h2>
+          <p class="text-sm opacity-80">Step-by-step guidance for your project</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <article class="fade-in bg-cream/50 rounded-2xl p-8 border border-ink/5">
+            <h3 class="font-serif text-2xl mb-4">Preparation</h3>
+            <p class="text-sm leading-relaxed opacity-85 mb-4">
+              Proper subfloor preparation is essential for a successful installation. Learn about moisture testing, leveling, and other crucial steps.
+            </p>
+            <a href="#" class="inline-flex items-center gap-2 text-sm text-ink/70 hover:text-ink transition">
+              <span>Read guide</span>
+              <span>→</span>
+            </a>
+          </article>
+
+          <article class="fade-in bg-cream/50 rounded-2xl p-8 border border-ink/5">
+            <h3 class="font-serif text-2xl mb-4">Installation Methods</h3>
+            <p class="text-sm leading-relaxed opacity-85 mb-4">
+              Discover the different installation methods available and which one is best suited for your specific situation and floor type.
+            </p>
+            <a href="#" class="inline-flex items-center gap-2 text-sm text-ink/70 hover:text-ink transition">
+              <span>Read guide</span>
+              <span>→</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="py-16 md:py-24">
+      <div class="mx-auto max-w-7xl px-5">
+        <div class="bg-cream/50 rounded-3xl p-8 md:p-12 text-center fade-in">
+          <h2 class="font-serif text-3xl md:text-4xl tracking-tight mb-4">Still have questions?</h2>
+          <p class="text-base opacity-80 mb-8">Our experts are happy to help</p>
+          <div class="flex flex-wrap justify-center gap-4">
+            <a href="tel:+3256774515" class="inline-flex items-center justify-center rounded-full bg-ink text-paper px-6 py-3 text-sm font-medium hover:bg-ink/90 transition">
+              Call us
+            </a>
+            <a href="mailto:info@lamett.eu" class="inline-flex items-center justify-center rounded-full border border-ink/15 bg-white px-6 py-3 text-sm hover:bg-cream transition">
+              Send us an e-mail
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-16 border-t border-ink/10 bg-white">
+      <div class="mx-auto max-w-7xl px-5">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+          <div>
+            <div class="font-serif text-xl mb-4">LAMETT</div>
+            <p class="text-sm opacity-75 leading-relaxed">
+              Lamett Europe NV<br>
+              Ter Donkt 2<br>
+              8540 Deerlijk<br>
+              Belgium
+            </p>
+          </div>
+          <div>
+            <p class="text-xs uppercase tracking-[0.22em] opacity-70 mb-4">Our story and philosophy</p>
+            <ul class="space-y-2 text-sm opacity-80">
+              <li><a href="about.html" class="hover:opacity-100 transition">Our story and philosophy</a></li>
+              <li><a href="#" class="hover:opacity-100 transition">Working at Lamett</a></li>
+              <li><a href="#" class="hover:opacity-100 transition">Done well and with pleasure</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="text-xs uppercase tracking-[0.22em] opacity-70 mb-4">Handy links</p>
+            <ul class="space-y-2 text-sm opacity-80">
+              <li><a href="information.html" class="hover:opacity-100 transition">FAQ</a></li>
+              <li><a href="#" class="hover:opacity-100 transition">Downloads</a></li>
+              <li><a href="#" class="hover:opacity-100 transition">General terms of sale</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="text-xs uppercase tracking-[0.22em] opacity-70 mb-4">Contact us</p>
+            <ul class="space-y-2 text-sm opacity-80">
+              <li><a href="mailto:info@lamett.eu" class="hover:opacity-100 transition">info@lamett.eu</a></li>
+              <li><a href="tel:+3256774515" class="hover:opacity-100 transition">+32 56 77 45 15</a></li>
+            </ul>
+            <p class="text-xs uppercase tracking-[0.22em] opacity-70 mb-4 mt-6">Visit us</p>
+            <ul class="space-y-2 text-sm opacity-80">
+              <li><a href="showrooms.html" class="hover:opacity-100 transition">Our points of sale</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="pt-8 border-t border-ink/10 flex flex-col md:flex-row justify-between items-center gap-4">
+          <div class="text-xs opacity-60">© 2026 Lamett</div>
+          <div class="flex gap-6 text-xs opacity-60">
+            <a href="#" class="hover:opacity-100 transition">Privacy policy</a>
+            <a href="#" class="hover:opacity-100 transition">Cookie policy</a>
+            <a href="#" class="hover:opacity-100 transition">Accessibility Statement</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const nav = document.getElementById('nav');
+
+    function updateNav() {
+      const scrolled = window.scrollY > 12;
+      if (scrolled) {
+        nav.classList.add('bg-white/90', 'backdrop-blur-xl', 'border-b', 'border-ink/10');
+      } else {
+        nav.classList.remove('bg-white/90', 'backdrop-blur-xl', 'border-b', 'border-ink/10');
+      }
+    }
+
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.fade-in').forEach(el => {
+      observer.observe(el);
+    });
+
+    window.addEventListener('scroll', updateNav, { passive: true });
+    window.addEventListener('resize', updateNav, { passive: true });
+
+    updateNav();
+  </script>
+</body>
+</html>

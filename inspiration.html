@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inspiration — LAMETT</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+          },
+          colors: {
+            ink: '#1A1A1A',
+            paper: '#FAF9F6',
+            wood: '#C9A96B',
+            earth: '#8B7355',
+            cream: '#F5F1EB',
+          },
+          boxShadow: {
+            soft: '0 16px 60px rgba(0,0,0,0.10)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .grain {
+      background-image:
+        radial-gradient(circle at 10% 10%, rgba(26,26,26,0.02) 0 1px, transparent 1px),
+        radial-gradient(circle at 90% 40%, rgba(26,26,26,0.015) 0 1px, transparent 1px);
+      background-size: 28px 28px, 34px 34px;
+    }
+    
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .inspiration-card {
+      transition: all 0.3s ease;
+    }
+    
+    .inspiration-card:hover {
+      transform: translateY(-4px);
+    }
+  </style>
+</head>
+
+<body class="bg-paper text-ink font-sans antialiased selection:bg-wood/60 selection:text-ink">
+  <!-- NAV -->
+  <header id="nav" class="fixed inset-x-0 top-0 z-50 transition-all duration-300 bg-white/90 backdrop-blur-xl border-b border-ink/10">
+    <div class="mx-auto max-w-7xl px-5">
+      <div class="flex h-16 items-center justify-between">
+        <a href="index.html" class="group inline-flex items-baseline gap-2">
+          <span class="font-serif text-xl tracking-tight">LAMETT</span>
+          <span class="h-[2px] w-8 bg-wood transition-all duration-300 group-hover:w-12"></span>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-8 text-sm">
+          <div class="relative group">
+            <a href="index.html#products" class="opacity-80 hover:opacity-100 transition flex items-center gap-1">
+              Products
+              <span class="text-xs">▼</span>
+            </a>
+            <div class="absolute top-full left-0 mt-2 w-64 bg-white/95 backdrop-blur-xl rounded-2xl border border-ink/10 shadow-soft opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+              <div class="p-2">
+                <a href="collections.html" class="block px-4 py-3 rounded-xl hover:bg-cream transition text-sm">
+                  Parquet & Engineered wood
+                </a>
+                <a href="wood-stone.html" class="block px-4 py-3 rounded-xl hover:bg-cream transition text-sm">
+                  Wood & Stone
+                </a>
+                <a href="parquetvinyl.html" class="block px-4 py-3 rounded-xl hover:bg-cream transition text-sm">
+                  Parquetvinyl
+                </a>
+                <a href="maintenance.html" class="block px-4 py-3 rounded-xl hover:bg-cream transition text-sm">
+                  Maintenance products
+                </a>
+              </div>
+            </div>
+          </div>
+          <a href="inspiration.html" class="opacity-80 hover:opacity-100 transition">Inspiration</a>
+          <a href="information.html" class="opacity-80 hover:opacity-100 transition">Information and advice</a>
+          <a href="about.html" class="opacity-80 hover:opacity-100 transition">About Lamett</a>
+          <a href="showrooms.html" class="opacity-80 hover:opacity-100 transition">Showrooms</a>
+          <a href="order-samples.html" class="rounded-full border border-ink/15 bg-white/40 px-4 py-2 backdrop-blur-md hover:bg-white/60 transition">
+            Order Samples
+          </a>
+        </nav>
+
+        <button class="lg:hidden rounded-full border border-ink/15 bg-white/40 px-4 py-2 backdrop-blur-md">
+          Menu
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="grain pt-16">
+    <!-- HERO HEADER -->
+    <section class="relative bg-white border-b border-ink/10">
+      <div class="mx-auto max-w-7xl px-5 py-16 md:py-24">
+        <div class="max-w-3xl">
+          <h1 class="font-serif text-4xl md:text-5xl lg:text-6xl leading-tight tracking-tight mb-6">
+            Find inspiration
+          </h1>
+          <p class="text-lg opacity-80 mb-6">
+            Discover how our floors transform spaces. From moodboards to interior tips, find the inspiration you need to create your perfect home.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PARQUET PORTRAITS -->
+    <section class="py-16 md:py-24">
+      <div class="mx-auto max-w-7xl px-5">
+        <div class="mb-12 fade-in">
+          <h2 class="font-serif text-3xl md:text-4xl tracking-tight mb-4">Parquet Portraits</h2>
+          <p class="text-sm opacity-80">Real homes, real stories</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <article class="inspiration-card fade-in group rounded-2xl overflow-hidden border border-ink/10 bg-white shadow-sm cursor-pointer">
+            <div class="relative h-80 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=80"
+                   class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Modern living room" />
+              <div class="absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent"></div>
+              <div class="absolute bottom-6 left-6 right-6">
+                <h3 class="font-serif text-xl text-white mb-2">Modern Minimalism</h3>
+                <p class="text-sm text-white/90">Light oak in a contemporary setting</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="inspiration-card fade-in group rounded-2xl overflow-hidden border border-ink/10 bg-white shadow-sm cursor-pointer">
+            <div class="relative h-80 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=800&q=80"
+                   class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Classic interior" />
+              <div class="absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent"></div>
+              <div class="absolute bottom-6 left-6 right-6">
+                <h3 class="font-serif text-xl text-white mb-2">Classic Elegance</h3>
+                <p class="text-sm text-white/90">Herringbone pattern in traditional style</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="inspiration-card fade-in group rounded-2xl overflow-hidden border border-ink/10 bg-white shadow-sm cursor-pointer">
+            <div class="relative h-80 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=800&q=80"
+                   class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Scandinavian design" />
+              <div class="absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent"></div>
+              <div class="absolute bottom-6 left-6 right-6">
+                <h3 class="font-serif text-xl text-white mb-2">Scandinavian Style</h3>
+                <p class="text-sm text-white/90">Natural wood in Nordic design</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="inspiration-card fade-in group rounded-2xl overflow-hidden border border-ink/10 bg-white shadow-sm cursor-pointer">
+            <div class="relative h-80 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=800&q=80"
+                   class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Industrial loft" />
+              <div class="absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent"></div>
+              <div class="absolute bottom-6 left-6 right-6">
+                <h3 class="font-serif text-xl text-white mb-2">Industrial Loft</h3>
+                <p class="text-sm text-white/90">Dark parquet in urban space</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="inspiration-card fade-in group rounded-2xl overflow-hidden border border-ink/10 bg-white shadow-sm cursor-pointer">
+            <div class="relative h-80 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=800&q=80"
+                   class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Cozy home" />
+              <div class="absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent"></div>
+              <div class="absolute bottom-6 left-6 right-6">
+                <h3 class="font-serif text-xl text-white mb-2">Cozy Family Home</h3>
+                <p class="text-sm text-white/90">Warm tones for everyday living</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="inspiration-card fade-in group rounded-2xl overflow-hidden border border-ink/10 bg-white shadow-sm cursor-pointer">
+            <div class="relative h-80 overflow-hidden">
+              <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=800&q=80"
+                   class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Luxury interior" />
+              <div class="absolute inset-0 bg-gradient-to-t from-ink/50 via-transparent to-transparent"></div>
+              <div class="absolute bottom-6 left-6 right-6">
+                <h3 class="font-serif text-xl text-white mb-2">Luxury Living</h3>
+                <p class="text-sm text-white/90">Premium finishes in elegant spaces</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERIOR TIPS -->
+    <section class="py-16 md:py-24 bg-white">
+      <div class="mx-auto max-w-7xl px-5">
+        <div class="mb-12 fade-in">
+          <h2 class="font-serif text-3xl md:text-4xl tracking-tight mb-4">Interior Tips</h2>
+          <p class="text-sm opacity-80">Expert advice for your space</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <article class="fade-in bg-cream/50 rounded-2xl p-8 border border-ink/5">
+            <h3 class="font-serif text-2xl mb-4">Choosing the Right Color</h3>
+            <p class="text-sm leading-relaxed opacity-85 mb-4">
+              The color of your floor sets the tone for your entire space. Light floors create an airy, spacious feel, while dark floors add warmth and sophistication.
+            </p>
+            <a href="#" class="inline-flex items-center gap-2 text-sm text-ink/70 hover:text-ink transition">
+              <span>Read more</span>
+              <span>→</span>
+            </a>
+          </article>
+
+          <article class="fade-in bg-cream/50 rounded-2xl p-8 border border-ink/5">
+            <h3 class="font-serif text-2xl mb-4">Pattern Selection</h3>
+            <p class="text-sm leading-relaxed opacity-85 mb-4">
+              From classic planks to intricate herringbone, the pattern you choose can dramatically change the character of your room. Consider the size and style of your space.
+            </p>
+            <a href="#" class="inline-flex items-center gap-2 text-sm text-ink/70 hover:text-ink transition">
+              <span>Read more</span>
+              <span>→</span>
+            </a>
+          </article>
+
+          <article class="fade-in bg-cream/50 rounded-2xl p-8 border border-ink/5">
+            <h3 class="font-serif text-2xl mb-4">Room Size Considerations</h3>
+            <p class="text-sm leading-relaxed opacity-85 mb-4">
+              The direction and width of planks can visually alter the perception of room size. Learn how to use flooring to make small rooms feel larger or large rooms feel cozier.
+            </p>
+            <a href="#" class="inline-flex items-center gap-2 text-sm text-ink/70 hover:text-ink transition">
+              <span>Read more</span>
+              <span>→</span>
+            </a>
+          </article>
+
+          <article class="fade-in bg-cream/50 rounded-2xl p-8 border border-ink/5">
+            <h3 class="font-serif text-2xl mb-4">Maintenance Best Practices</h3>
+            <p class="text-sm leading-relaxed opacity-85 mb-4">
+              Proper care ensures your floor maintains its beauty for years. Discover the best practices for cleaning, protecting, and maintaining your investment.
+            </p>
+            <a href="#" class="inline-flex items-center gap-2 text-sm text-ink/70 hover:text-ink transition">
+              <span>Read more</span>
+              <span>→</span>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- MOODBOARDS -->
+    <section class="py-16 md:py-24">
+      <div class="mx-auto max-w-7xl px-5">
+        <div class="mb-12 fade-in">
+          <h2 class="font-serif text-3xl md:text-4xl tracking-tight mb-4">Moodboards</h2>
+          <p class="text-sm opacity-80">Curated collections to spark your creativity</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <article class="fade-in group rounded-2xl overflow-hidden border border-ink/10 bg-white shadow-sm cursor-pointer">
+            <div class="relative h-96">
+              <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=1200&q=80"
+                   class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Minimalist moodboard" />
+              <div class="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent"></div>
+              <div class="absolute bottom-8 left-8 right-8">
+                <h3 class="font-serif text-2xl text-white mb-2">Minimalist Collection</h3>
+                <p class="text-sm text-white/90">Clean lines and natural materials</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="fade-in group rounded-2xl overflow-hidden border border-ink/10 bg-white shadow-sm cursor-pointer">
+            <div class="relative h-96">
+              <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=1200&q=80"
+                   class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110" alt="Rustic moodboard" />
+              <div class="absolute inset-0 bg-gradient-to-t from-ink/60 via-transparent to-transparent"></div>
+              <div class="absolute bottom-8 left-8 right-8">
+                <h3 class="font-serif text-2xl text-white mb-2">Rustic Charm</h3>
+                <p class="text-sm text-white/90">Warm textures and earthy tones</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-16 border-t border-ink/10 bg-white">
+      <div class="mx-auto max-w-7xl px-5">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+          <div>
+            <div class="font-serif text-xl mb-4">LAMETT</div>
+            <p class="text-sm opacity-75 leading-relaxed">
+              Lamett Europe NV<br>
+              Ter Donkt 2<br>
+              8540 Deerlijk<br>
+              Belgium
+            </p>
+          </div>
+          <div>
+            <p class="text-xs uppercase tracking-[0.22em] opacity-70 mb-4">Our story and philosophy</p>
+            <ul class="space-y-2 text-sm opacity-80">
+              <li><a href="about.html" class="hover:opacity-100 transition">Our story and philosophy</a></li>
+              <li><a href="#" class="hover:opacity-100 transition">Working at Lamett</a></li>
+              <li><a href="#" class="hover:opacity-100 transition">Done well and with pleasure</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="text-xs uppercase tracking-[0.22em] opacity-70 mb-4">Handy links</p>
+            <ul class="space-y-2 text-sm opacity-80">
+              <li><a href="information.html" class="hover:opacity-100 transition">FAQ</a></li>
+              <li><a href="#" class="hover:opacity-100 transition">Downloads</a></li>
+              <li><a href="#" class="hover:opacity-100 transition">General terms of sale</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="text-xs uppercase tracking-[0.22em] opacity-70 mb-4">Contact us</p>
+            <ul class="space-y-2 text-sm opacity-80">
+              <li><a href="mailto:info@lamett.eu" class="hover:opacity-100 transition">info@lamett.eu</a></li>
+              <li><a href="tel:+3256774515" class="hover:opacity-100 transition">+32 56 77 45 15</a></li>
+            </ul>
+            <p class="text-xs uppercase tracking-[0.22em] opacity-70 mb-4 mt-6">Visit us</p>
+            <ul class="space-y-2 text-sm opacity-80">
+              <li><a href="showrooms.html" class="hover:opacity-100 transition">Our points of sale</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="pt-8 border-t border-ink/10 flex flex-col md:flex-row justify-between items-center gap-4">
+          <div class="text-xs opacity-60">© 2026 Lamett</div>
+          <div class="flex gap-6 text-xs opacity-60">
+            <a href="#" class="hover:opacity-100 transition">Privacy policy</a>
+            <a href="#" class="hover:opacity-100 transition">Cookie policy</a>
+            <a href="#" class="hover:opacity-100 transition">Accessibility Statement</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const nav = document.getElementById('nav');
+
+    function updateNav() {
+      const scrolled = window.scrollY > 12;
+      if (scrolled) {
+        nav.classList.add('bg-white/90', 'backdrop-blur-xl', 'border-b', 'border-ink/10');
+      } else {
+        nav.classList.remove('bg-white/90', 'backdrop-blur-xl', 'border-b', 'border-ink/10');
+      }
+    }
+
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.fade-in').forEach(el => {
+      observer.observe(el);
+    });
+
+    window.addEventListener('scroll', updateNav, { passive: true });
+    window.addEventListener('resize', updateNav, { passive: true });
+
+    updateNav();
+  </script>
+</body>
+</html>

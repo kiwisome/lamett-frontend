@@ -1,0 +1,603 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Order Samples — LAMETT</title>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Helvetica', 'Arial', 'sans-serif'],
+          },
+          colors: {
+            ink: '#1A1A1A',
+            paper: '#FAF9F6',
+            wood: '#C9A96B',
+            earth: '#8B7355',
+            cream: '#F5F1EB',
+          },
+          boxShadow: {
+            soft: '0 16px 60px rgba(0,0,0,0.10)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    .grain {
+      background-image:
+        radial-gradient(circle at 10% 10%, rgba(26,26,26,0.02) 0 1px, transparent 1px),
+        radial-gradient(circle at 90% 40%, rgba(26,26,26,0.015) 0 1px, transparent 1px);
+      background-size: 28px 28px, 34px 34px;
+    }
+    
+    .fade-in {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+    }
+    
+    .fade-in.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    
+    .sample-card {
+      transition: all 0.3s ease;
+    }
+    
+    .sample-card:hover {
+      transform: translateY(-4px);
+    }
+    
+    .form-input {
+      transition: all 0.3s ease;
+    }
+    
+    .form-input:focus {
+      outline: none;
+      border-color: #C9A96B;
+      box-shadow: 0 0 0 3px rgba(201, 169, 107, 0.1);
+    }
+  </style>
+</head>
+
+<body class="bg-paper text-ink font-sans antialiased selection:bg-wood/60 selection:text-ink">
+  <!-- NAV -->
+  <header id="nav" class="fixed inset-x-0 top-0 z-50 transition-all duration-300 bg-white/90 backdrop-blur-xl border-b border-ink/10">
+    <div class="mx-auto max-w-7xl px-5">
+      <div class="flex h-16 items-center justify-between">
+        <a href="index.html" class="group inline-flex items-baseline gap-2">
+          <span class="font-serif text-xl tracking-tight">LAMETT</span>
+          <span class="h-[2px] w-8 bg-wood transition-all duration-300 group-hover:w-12"></span>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-8 text-sm">
+          <div class="relative group">
+            <a href="index.html#products" class="opacity-80 hover:opacity-100 transition flex items-center gap-1">
+              Products
+              <span class="text-xs">▼</span>
+            </a>
+            <div class="absolute top-full left-0 mt-2 w-64 bg-white/95 backdrop-blur-xl rounded-2xl border border-ink/10 shadow-soft opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 z-50">
+              <div class="p-2">
+                <a href="collections.html" class="block px-4 py-3 rounded-xl hover:bg-cream transition text-sm">
+                  Parquet & Engineered wood
+                </a>
+                <a href="wood-stone.html" class="block px-4 py-3 rounded-xl hover:bg-cream transition text-sm">
+                  Wood & Stone
+                </a>
+                <a href="parquetvinyl.html" class="block px-4 py-3 rounded-xl hover:bg-cream transition text-sm">
+                  Parquetvinyl
+                </a>
+                <a href="maintenance.html" class="block px-4 py-3 rounded-xl hover:bg-cream transition text-sm">
+                  Maintenance products
+                </a>
+              </div>
+            </div>
+          </div>
+          <a href="inspiration.html" class="opacity-80 hover:opacity-100 transition">Inspiration</a>
+          <a href="information.html" class="opacity-80 hover:opacity-100 transition">Information and advice</a>
+          <a href="about.html" class="opacity-80 hover:opacity-100 transition">About Lamett</a>
+          <a href="showrooms.html" class="opacity-80 hover:opacity-100 transition">Showrooms</a>
+          <a href="order-samples.html" class="rounded-full border border-ink/15 bg-white/40 px-4 py-2 backdrop-blur-md hover:bg-white/60 transition">
+            Order Samples
+          </a>
+        </nav>
+
+        <button class="lg:hidden rounded-full border border-ink/15 bg-white/40 px-4 py-2 backdrop-blur-md">
+          Menu
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="grain pt-16">
+    <!-- HERO HEADER -->
+    <section class="relative bg-white border-b border-ink/10">
+      <div class="mx-auto max-w-7xl px-5 py-16 md:py-24">
+        <div class="max-w-3xl">
+          <h1 class="font-serif text-4xl md:text-5xl lg:text-6xl leading-tight tracking-tight mb-6">
+            Order samples
+          </h1>
+          <p class="text-lg opacity-80 mb-6">
+            See and feel the quality of our floors before you decide. Request free samples to experience the texture, color, and finish in your own space.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SAMPLE SELECTION -->
+    <section class="py-16 md:py-24">
+      <div class="mx-auto max-w-7xl px-5">
+        <div class="mb-12 fade-in">
+          <h2 class="font-serif text-3xl md:text-4xl tracking-tight mb-4">Select your samples</h2>
+          <p class="text-sm opacity-80">Choose up to 5 samples to request</p>
+        </div>
+
+        <!-- Product Categories -->
+        <div class="mb-8 fade-in">
+          <div class="flex flex-wrap gap-3">
+            <button class="category-btn active px-4 py-2 rounded-full border border-ink/15 bg-white text-sm transition hover:bg-cream" data-category="all">
+              All
+            </button>
+            <button class="category-btn px-4 py-2 rounded-full border border-ink/15 bg-white text-sm transition hover:bg-cream" data-category="parquet">
+              Parquet & Engineered wood
+            </button>
+            <button class="category-btn px-4 py-2 rounded-full border border-ink/15 bg-white text-sm transition hover:bg-cream" data-category="woodstone">
+              Wood & Stone
+            </button>
+            <button class="category-btn px-4 py-2 rounded-full border border-ink/15 bg-white text-sm transition hover:bg-cream" data-category="parquetvinyl">
+              Parquetvinyl
+            </button>
+          </div>
+        </div>
+
+        <!-- Samples Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-12">
+          <div class="sample-card fade-in rounded-2xl overflow-hidden border border-ink/10 bg-white shadow-sm cursor-pointer" data-category="parquet">
+            <div class="relative h-48">
+              <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=600&q=80"
+                   class="h-full w-full object-cover" alt="Light Oak" />
+            </div>
+            <div class="p-5">
+              <h3 class="font-serif text-lg mb-2">Light Oak</h3>
+              <p class="text-xs opacity-70 mb-3">Parquet & Engineered wood</p>
+              <button class="add-sample-btn w-full px-4 py-2 rounded-full border border-ink/15 bg-white text-sm hover:bg-cream transition" data-sample="Light Oak">
+                Add to selection
+              </button>
+            </div>
+          </div>
+
+          <div class="sample-card fade-in rounded-2xl overflow-hidden border border-ink/10 bg-white shadow-sm cursor-pointer" data-category="parquet">
+            <div class="relative h-48">
+              <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=600&q=80"
+                   class="h-full w-full object-cover" alt="Natural Oak" />
+            </div>
+            <div class="p-5">
+              <h3 class="font-serif text-lg mb-2">Natural Oak</h3>
+              <p class="text-xs opacity-70 mb-3">Parquet & Engineered wood</p>
+              <button class="add-sample-btn w-full px-4 py-2 rounded-full border border-ink/15 bg-white text-sm hover:bg-cream transition" data-sample="Natural Oak">
+                Add to selection
+              </button>
+            </div>
+          </div>
+
+          <div class="sample-card fade-in rounded-2xl overflow-hidden border border-ink/10 bg-white shadow-sm cursor-pointer" data-category="parquet">
+            <div class="relative h-48">
+              <img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=600&q=80"
+                   class="h-full w-full object-cover" alt="Dark Oak" />
+            </div>
+            <div class="p-5">
+              <h3 class="font-serif text-lg mb-2">Dark Oak</h3>
+              <p class="text-xs opacity-70 mb-3">Parquet & Engineered wood</p>
+              <button class="add-sample-btn w-full px-4 py-2 rounded-full border border-ink/15 bg-white text-sm hover:bg-cream transition" data-sample="Dark Oak">
+                Add to selection
+              </button>
+            </div>
+          </div>
+
+          <div class="sample-card fade-in rounded-2xl overflow-hidden border border-ink/10 bg-white shadow-sm cursor-pointer" data-category="woodstone">
+            <div class="relative h-48">
+              <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=600&q=80"
+                   class="h-full w-full object-cover" alt="Mixed Materials" />
+            </div>
+            <div class="p-5">
+              <h3 class="font-serif text-lg mb-2">Mixed Materials</h3>
+              <p class="text-xs opacity-70 mb-3">Wood & Stone</p>
+              <button class="add-sample-btn w-full px-4 py-2 rounded-full border border-ink/15 bg-white text-sm hover:bg-cream transition" data-sample="Mixed Materials">
+                Add to selection
+              </button>
+            </div>
+          </div>
+
+          <div class="sample-card fade-in rounded-2xl overflow-hidden border border-ink/10 bg-white shadow-sm cursor-pointer" data-category="parquetvinyl">
+            <div class="relative h-48">
+              <img src="https://images.unsplash.com/photo-1520607162513-77705c0f0d4a?auto=format&fit=crop&w=600&q=80"
+                   class="h-full w-full object-cover" alt="Waterproof Collection" />
+            </div>
+            <div class="p-5">
+              <h3 class="font-serif text-lg mb-2">Waterproof Collection</h3>
+              <p class="text-xs opacity-70 mb-3">Parquetvinyl</p>
+              <button class="add-sample-btn w-full px-4 py-2 rounded-full border border-ink/15 bg-white text-sm hover:bg-cream transition" data-sample="Waterproof Collection">
+                Add to selection
+              </button>
+            </div>
+          </div>
+
+          <div class="sample-card fade-in rounded-2xl overflow-hidden border border-ink/10 bg-white shadow-sm cursor-pointer" data-category="parquet">
+            <div class="relative h-48">
+              <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?auto=format&fit=crop&w=600&q=80"
+                   class="h-full w-full object-cover" alt="Herringbone" />
+            </div>
+            <div class="p-5">
+              <h3 class="font-serif text-lg mb-2">Herringbone</h3>
+              <p class="text-xs opacity-70 mb-3">Parquet & Engineered wood</p>
+              <button class="add-sample-btn w-full px-4 py-2 rounded-full border border-ink/15 bg-white text-sm hover:bg-cream transition" data-sample="Herringbone">
+                Add to selection
+              </button>
+            </div>
+          </div>
+
+          <div class="sample-card fade-in rounded-2xl overflow-hidden border border-ink/10 bg-white shadow-sm cursor-pointer" data-category="parquet">
+            <div class="relative h-48">
+              <img src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?auto=format&fit=crop&w=600&q=80"
+                   class="h-full w-full object-cover" alt="Chevron" />
+            </div>
+            <div class="p-5">
+              <h3 class="font-serif text-lg mb-2">Chevron</h3>
+              <p class="text-xs opacity-70 mb-3">Parquet & Engineered wood</p>
+              <button class="add-sample-btn w-full px-4 py-2 rounded-full border border-ink/15 bg-white text-sm hover:bg-cream transition" data-sample="Chevron">
+                Add to selection
+              </button>
+            </div>
+          </div>
+
+          <div class="sample-card fade-in rounded-2xl overflow-hidden border border-ink/10 bg-white shadow-sm cursor-pointer" data-category="parquet">
+            <div class="relative h-48">
+              <img src="https://images.unsplash.com/photo-1524758631624-e2822e304c36?auto=format&fit=crop&w=600&q=80"
+                   class="h-full w-full object-cover" alt="Rustic" />
+            </div>
+            <div class="p-5">
+              <h3 class="font-serif text-lg mb-2">Rustic</h3>
+              <p class="text-xs opacity-70 mb-3">Parquet & Engineered wood</p>
+              <button class="add-sample-btn w-full px-4 py-2 rounded-full border border-ink/15 bg-white text-sm hover:bg-cream transition" data-sample="Rustic">
+                Add to selection
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ORDER FORM -->
+    <section class="py-16 md:py-24 bg-white">
+      <div class="mx-auto max-w-4xl px-5">
+        <div class="bg-cream/50 rounded-3xl p-8 md:p-12 fade-in">
+          <h2 class="font-serif text-3xl md:text-4xl tracking-tight mb-6">Request your samples</h2>
+          
+          <form id="sampleForm" class="space-y-6">
+            <!-- Selected Samples -->
+            <div id="selectedSamples" class="mb-6 p-4 bg-white rounded-2xl border border-ink/10">
+              <p class="text-sm font-medium mb-3">Selected samples (<span id="sampleCount">0</span>/5):</p>
+              <div id="sampleList" class="flex flex-wrap gap-2 min-h-[40px]">
+                <p class="text-sm opacity-60">No samples selected yet</p>
+              </div>
+            </div>
+
+            <!-- Personal Information -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div>
+                <label for="firstName" class="block text-sm font-medium mb-2">First Name *</label>
+                <input type="text" id="firstName" name="firstName" required
+                       class="form-input w-full px-4 py-3 rounded-xl border border-ink/15 bg-white focus:border-wood transition">
+              </div>
+              <div>
+                <label for="lastName" class="block text-sm font-medium mb-2">Last Name *</label>
+                <input type="text" id="lastName" name="lastName" required
+                       class="form-input w-full px-4 py-3 rounded-xl border border-ink/15 bg-white focus:border-wood transition">
+              </div>
+            </div>
+
+            <div>
+              <label for="email" class="block text-sm font-medium mb-2">Email Address *</label>
+              <input type="email" id="email" name="email" required
+                     class="form-input w-full px-4 py-3 rounded-xl border border-ink/15 bg-white focus:border-wood transition">
+            </div>
+
+            <div>
+              <label for="phone" class="block text-sm font-medium mb-2">Phone Number</label>
+              <input type="tel" id="phone" name="phone"
+                     class="form-input w-full px-4 py-3 rounded-xl border border-ink/15 bg-white focus:border-wood transition">
+            </div>
+
+            <!-- Address -->
+            <div>
+              <label for="address" class="block text-sm font-medium mb-2">Street Address *</label>
+              <input type="text" id="address" name="address" required
+                     class="form-input w-full px-4 py-3 rounded-xl border border-ink/15 bg-white focus:border-wood transition">
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+              <div>
+                <label for="city" class="block text-sm font-medium mb-2">City *</label>
+                <input type="text" id="city" name="city" required
+                       class="form-input w-full px-4 py-3 rounded-xl border border-ink/15 bg-white focus:border-wood transition">
+              </div>
+              <div>
+                <label for="postalCode" class="block text-sm font-medium mb-2">Postal Code *</label>
+                <input type="text" id="postalCode" name="postalCode" required
+                       class="form-input w-full px-4 py-3 rounded-xl border border-ink/15 bg-white focus:border-wood transition">
+              </div>
+              <div>
+                <label for="country" class="block text-sm font-medium mb-2">Country *</label>
+                <select id="country" name="country" required
+                        class="form-input w-full px-4 py-3 rounded-xl border border-ink/15 bg-white focus:border-wood transition">
+                  <option value="">Select country</option>
+                  <option value="BE">Belgium</option>
+                  <option value="NL">Netherlands</option>
+                  <option value="FR">France</option>
+                  <option value="DE">Germany</option>
+                  <option value="GB">United Kingdom</option>
+                  <option value="ES">Spain</option>
+                  <option value="PL">Poland</option>
+                  <option value="OTHER">Other</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Additional Notes -->
+            <div>
+              <label for="notes" class="block text-sm font-medium mb-2">Additional Notes</label>
+              <textarea id="notes" name="notes" rows="4"
+                        class="form-input w-full px-4 py-3 rounded-xl border border-ink/15 bg-white focus:border-wood transition resize-none"></textarea>
+            </div>
+
+            <!-- Submit Button -->
+            <button type="submit" id="submitBtn" disabled
+                    class="w-full px-6 py-4 rounded-full bg-ink text-paper font-medium hover:bg-ink/90 transition disabled:opacity-50 disabled:cursor-not-allowed">
+              Request Samples
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- INFO SECTION -->
+    <section class="py-16 md:py-24">
+      <div class="mx-auto max-w-7xl px-5">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 fade-in">
+          <div class="text-center">
+            <div class="w-16 h-16 rounded-full bg-wood/10 flex items-center justify-center mx-auto mb-4">
+              <span class="text-3xl">📦</span>
+            </div>
+            <h3 class="font-serif text-xl mb-3">Free Samples</h3>
+            <p class="text-sm opacity-80">All samples are completely free. No credit card required.</p>
+          </div>
+          <div class="text-center">
+            <div class="w-16 h-16 rounded-full bg-wood/10 flex items-center justify-center mx-auto mb-4">
+              <span class="text-3xl">🚚</span>
+            </div>
+            <h3 class="font-serif text-xl mb-3">Fast Delivery</h3>
+            <p class="text-sm opacity-80">Samples typically arrive within 3-5 business days.</p>
+          </div>
+          <div class="text-center">
+            <div class="w-16 h-16 rounded-full bg-wood/10 flex items-center justify-center mx-auto mb-4">
+              <span class="text-3xl">💬</span>
+            </div>
+            <h3 class="font-serif text-xl mb-3">Expert Support</h3>
+            <p class="text-sm opacity-80">Our team is here to help you choose the perfect floor.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-16 border-t border-ink/10 bg-white">
+      <div class="mx-auto max-w-7xl px-5">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-12">
+          <div>
+            <div class="font-serif text-xl mb-4">LAMETT</div>
+            <p class="text-sm opacity-75 leading-relaxed">
+              Lamett Europe NV<br>
+              Ter Donkt 2<br>
+              8540 Deerlijk<br>
+              Belgium
+            </p>
+          </div>
+          <div>
+            <p class="text-xs uppercase tracking-[0.22em] opacity-70 mb-4">Our story and philosophy</p>
+            <ul class="space-y-2 text-sm opacity-80">
+              <li><a href="about.html" class="hover:opacity-100 transition">Our story and philosophy</a></li>
+              <li><a href="#" class="hover:opacity-100 transition">Working at Lamett</a></li>
+              <li><a href="#" class="hover:opacity-100 transition">Done well and with pleasure</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="text-xs uppercase tracking-[0.22em] opacity-70 mb-4">Handy links</p>
+            <ul class="space-y-2 text-sm opacity-80">
+              <li><a href="information.html" class="hover:opacity-100 transition">FAQ</a></li>
+              <li><a href="#" class="hover:opacity-100 transition">Downloads</a></li>
+              <li><a href="#" class="hover:opacity-100 transition">General terms of sale</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="text-xs uppercase tracking-[0.22em] opacity-70 mb-4">Contact us</p>
+            <ul class="space-y-2 text-sm opacity-80">
+              <li><a href="mailto:info@lamett.eu" class="hover:opacity-100 transition">info@lamett.eu</a></li>
+              <li><a href="tel:+3256774515" class="hover:opacity-100 transition">+32 56 77 45 15</a></li>
+            </ul>
+            <p class="text-xs uppercase tracking-[0.22em] opacity-70 mb-4 mt-6">Visit us</p>
+            <ul class="space-y-2 text-sm opacity-80">
+              <li><a href="showrooms.html" class="hover:opacity-100 transition">Our points of sale</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="pt-8 border-t border-ink/10 flex flex-col md:flex-row justify-between items-center gap-4">
+          <div class="text-xs opacity-60">© 2026 Lamett</div>
+          <div class="flex gap-6 text-xs opacity-60">
+            <a href="#" class="hover:opacity-100 transition">Privacy policy</a>
+            <a href="#" class="hover:opacity-100 transition">Cookie policy</a>
+            <a href="#" class="hover:opacity-100 transition">Accessibility Statement</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    const nav = document.getElementById('nav');
+    let selectedSamples = [];
+
+    function updateNav() {
+      const scrolled = window.scrollY > 12;
+      if (scrolled) {
+        nav.classList.add('bg-white/90', 'backdrop-blur-xl', 'border-b', 'border-ink/10');
+      } else {
+        nav.classList.remove('bg-white/90', 'backdrop-blur-xl', 'border-b', 'border-ink/10');
+      }
+    }
+
+    // Category filtering
+    const categoryButtons = document.querySelectorAll('.category-btn');
+    const sampleCards = document.querySelectorAll('.sample-card');
+
+    categoryButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        categoryButtons.forEach(b => b.classList.remove('active', 'bg-ink', 'text-paper'));
+        btn.classList.add('active', 'bg-ink', 'text-paper');
+        
+        const category = btn.dataset.category;
+        sampleCards.forEach(card => {
+          if (category === 'all' || card.dataset.category === category) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // Add sample functionality
+    const addSampleButtons = document.querySelectorAll('.add-sample-btn');
+    const sampleList = document.getElementById('sampleList');
+    const sampleCount = document.getElementById('sampleCount');
+    const submitBtn = document.getElementById('submitBtn');
+
+    addSampleButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const sampleName = btn.dataset.sample;
+        
+        if (selectedSamples.includes(sampleName)) {
+          // Remove sample
+          selectedSamples = selectedSamples.filter(s => s !== sampleName);
+          btn.textContent = 'Add to selection';
+          btn.classList.remove('bg-ink', 'text-paper');
+        } else {
+          // Add sample (max 5)
+          if (selectedSamples.length < 5) {
+            selectedSamples.push(sampleName);
+            btn.textContent = 'Remove';
+            btn.classList.add('bg-ink', 'text-paper');
+          } else {
+            alert('You can select up to 5 samples');
+            return;
+          }
+        }
+        
+        updateSampleList();
+      });
+    });
+
+    function updateSampleList() {
+      sampleCount.textContent = selectedSamples.length;
+      
+      if (selectedSamples.length === 0) {
+        sampleList.innerHTML = '<p class="text-sm opacity-60">No samples selected yet</p>';
+        submitBtn.disabled = true;
+      } else {
+        sampleList.innerHTML = selectedSamples.map(sample => 
+          `<span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border border-ink/15 text-sm">
+            ${sample}
+            <button class="remove-sample" data-sample="${sample}">×</button>
+          </span>`
+        ).join('');
+        
+        // Add remove functionality
+        document.querySelectorAll('.remove-sample').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const sampleName = btn.dataset.sample;
+            selectedSamples = selectedSamples.filter(s => s !== sampleName);
+            updateSampleList();
+            // Update button state
+            addSampleButtons.forEach(b => {
+              if (b.dataset.sample === sampleName) {
+                b.textContent = 'Add to selection';
+                b.classList.remove('bg-ink', 'text-paper');
+              }
+            });
+          });
+        });
+        
+        submitBtn.disabled = false;
+      }
+    }
+
+    // Form submission
+    document.getElementById('sampleForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      if (selectedSamples.length === 0) {
+        alert('Please select at least one sample');
+        return;
+      }
+      
+      // Here you would normally send the form data to a server
+      alert('Thank you! Your sample request has been submitted. We will send your samples within 3-5 business days.');
+      
+      // Reset form
+      document.getElementById('sampleForm').reset();
+      selectedSamples = [];
+      updateSampleList();
+      addSampleButtons.forEach(btn => {
+        btn.textContent = 'Add to selection';
+        btn.classList.remove('bg-ink', 'text-paper');
+      });
+    });
+
+    // Fade in on scroll
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -50px 0px'
+    };
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
+
+    document.querySelectorAll('.fade-in').forEach(el => {
+      observer.observe(el);
+    });
+
+    window.addEventListener('scroll', updateNav, { passive: true });
+    window.addEventListener('resize', updateNav, { passive: true });
+
+    updateNav();
+  </script>
+</body>
+</html>
